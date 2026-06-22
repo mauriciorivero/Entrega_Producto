@@ -1,0 +1,467 @@
+/* ============================================================
+   VARIABLES DE COLOR (CUSTOM PROPERTIES)
+   ------------------------------------------------------------
+   :root guarda colores reutilizables. Luego los usamos con
+   var(--nombre). Cambiando un valor aquí, cambia en toda la app.
+   ============================================================ */
+:root {
+  --red: #e3350d;
+  --red-dark: #b91c0a;
+  --red-light: #ff5b3a;
+  --screen: #0f172a;
+  --screen-soft: #1e293b;
+  --ink: #f8fafc;
+  --muted: #94a3b8;
+  --frame: #d62828;
+  --frame-dark: #9d0208;
+}
+
+/* Reset básico: el selector * aplica a TODOS los elementos.
+   box-sizing: border-box hace que el padding y el borde se
+   cuenten dentro del ancho/alto, evitando cálculos confusos. */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Fondo de toda la página con varios degradados superpuestos.
+   display: flex centra horizontalmente la Pokédex. */
+body {
+  min-height: 100vh;
+  font-family: "Inter", system-ui, sans-serif;
+  background:
+    radial-gradient(circle at 20% 20%, #ffe066 0%, transparent 45%),
+    radial-gradient(circle at 80% 0%, #4cc9f0 0%, transparent 40%),
+    linear-gradient(160deg, #1d2671, #c33764);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 32px 16px 64px;
+}
+
+/* ============================================================
+   ESTRUCTURA DE LA POKÉDEX (carcasa, lente, luces y título)
+   ============================================================ */
+
+/* Carcasa roja exterior. max-width limita el ancho en pantallas grandes. */
+.pokedex {
+  width: 100%;
+  max-width: 1040px;
+  background: linear-gradient(165deg, var(--frame), var(--frame-dark));
+  border-radius: 28px;
+  padding: 22px;
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 4px rgba(255, 255, 255, 0.08);
+}
+
+.pokedex__top {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 4px 8px 20px;
+}
+
+.lens {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #7dd3fc, #0369a1 70%);
+  border: 6px solid #fff;
+  box-shadow: 0 0 0 3px #1f2937, 0 8px 16px rgba(0, 0, 0, 0.4);
+  flex-shrink: 0;
+}
+
+.lens__shine {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  filter: blur(1px);
+}
+
+.dots {
+  display: flex;
+  gap: 10px;
+}
+
+.dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 0, 0, 0.3);
+}
+
+.dot--red { background: #ff5252; }
+.dot--yellow { background: #ffd166; }
+.dot--green { background: #06d6a0; }
+
+.title {
+  margin-left: auto;
+  font-family: "Press Start 2P", monospace;
+  font-size: 18px;
+  color: #fff;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
+  letter-spacing: 1px;
+}
+
+/* ============================================================
+   PANTALLA Y BUSCADOR
+   ============================================================ */
+
+/* "Pantalla" oscura donde se ven los resultados. */
+.screen {
+  background: linear-gradient(180deg, var(--screen), var(--screen-soft));
+  border-radius: 20px;
+  padding: 24px;
+  border: 6px solid rgba(0, 0, 0, 0.25);
+  box-shadow: inset 0 4px 24px rgba(0, 0, 0, 0.6);
+}
+
+.search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.search__input {
+  flex: 1 1 240px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  background: #0b1220;
+  color: var(--ink);
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* :focus aplica estilos solo cuando el campo está seleccionado. */
+.search__input:focus {
+  border-color: var(--red-light);
+  box-shadow: 0 0 0 4px rgba(255, 91, 58, 0.18);
+}
+
+.search__input::placeholder { color: var(--muted); }
+
+.search__button,
+.search__reset,
+.load-more {
+  padding: 13px 20px;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s, filter 0.2s;
+}
+
+.search__button {
+  background: linear-gradient(180deg, var(--red-light), var(--red));
+  color: #fff;
+}
+
+.search__reset {
+  background: #334155;
+  color: var(--ink);
+}
+
+.load-more {
+  background: linear-gradient(180deg, #ffd166, #f4a261);
+  color: #3a1d00;
+}
+
+/* :hover = mouse encima. :active = mientras se presiona el botón. */
+.search__button:hover,
+.search__reset:hover,
+.load-more:hover { filter: brightness(1.08); }
+
+.search__button:active,
+.search__reset:active,
+.load-more:active { transform: translateY(2px); }
+
+.status {
+  min-height: 20px;
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.status--error { color: #fca5a5; font-weight: 600; }
+
+/* ============================================================
+   GRILLA Y TARJETAS DE POKÉMON
+   ============================================================ */
+
+/* display: grid acomoda las tarjetas en columnas automáticas.
+   auto-fill + minmax crea tantas columnas como quepan. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  position: relative;
+  background: linear-gradient(165deg, #f8fafc, #e2e8f0);
+  border-radius: 18px;
+  padding: 16px;
+  cursor: pointer;
+  overflow: hidden;
+  border: 3px solid #fff;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+  transition: transform 0.18s, box-shadow 0.18s;
+  animation: pop 0.35s ease backwards;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.4);
+}
+
+/* @keyframes define una animación. "pop" hace que la tarjeta
+   aparezca creciendo desde un tamaño más pequeño. */
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.card__id {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  font-size: 13px;
+  font-weight: 800;
+  color: rgba(15, 23, 42, 0.35);
+}
+
+.card__img {
+  display: block;
+  width: 120px;
+  height: 120px;
+  margin: 4px auto 8px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.25));
+}
+
+.card__name {
+  text-align: center;
+  font-weight: 800;
+  font-size: 16px;
+  color: #0f172a;
+  text-transform: capitalize;
+  margin-bottom: 10px;
+}
+
+.types {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.type {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.load-more.hidden { display: none; }
+
+/* ============================================================
+   VENTANA MODAL (detalle del Pokémon)
+   ============================================================ */
+
+/* position: fixed + inset: 0 cubre toda la pantalla.
+   z-index alto la pone por encima del resto del contenido. */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+/* La clase "hidden" oculta el modal. JS la agrega o la quita. */
+.modal.hidden { display: none; }
+
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.75);
+  backdrop-filter: blur(4px);
+}
+
+.modal__card {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  background: #fff;
+  border-radius: 24px;
+  padding: 28px;
+  z-index: 1;
+  animation: pop 0.25s ease;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+}
+
+.modal__close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  background: none;
+  border: none;
+  font-size: 30px;
+  line-height: 1;
+  color: #94a3b8;
+  cursor: pointer;
+}
+
+.modal__close:hover { color: var(--red); }
+
+.detail__header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.detail__img {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.25));
+}
+
+.detail__id {
+  color: #94a3b8;
+  font-weight: 800;
+}
+
+.detail__name {
+  font-size: 26px;
+  font-weight: 800;
+  text-transform: capitalize;
+  color: #0f172a;
+}
+
+.detail__meta {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin: 8px 0 16px;
+  color: #475569;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.detail .types { margin-bottom: 18px; }
+
+/* Estadísticas: cada fila tiene nombre, valor y una barra de progreso. */
+.stats { display: grid; gap: 10px; }
+
+.stat {
+  display: grid;
+  grid-template-columns: 130px 36px 1fr;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.stat__label {
+  text-transform: capitalize;
+  color: #475569;
+  font-weight: 600;
+}
+
+.stat__value { font-weight: 800; color: #0f172a; }
+
+.stat__bar {
+  height: 10px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.stat__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--red-light), var(--red));
+}
+
+/* Botón verde "Guardar en el backend" dentro del modal. */
+.save-button {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(180deg, #06d6a0, #059669);
+  transition: transform 0.12s, filter 0.2s;
+}
+
+.save-button:hover { filter: brightness(1.08); }
+.save-button:active { transform: translateY(2px); }
+.save-button:disabled { opacity: 0.6; cursor: default; }
+
+/* Color de fondo según el tipo del Pokémon (fuego, agua, etc.). */
+.type--normal { background: #a8a77a; }
+.type--fire { background: #ee8130; }
+.type--water { background: #6390f0; }
+.type--electric { background: #f7d02c; color: #3a1d00; }
+.type--grass { background: #7ac74c; }
+.type--ice { background: #96d9d6; color: #134e4a; }
+.type--fighting { background: #c22e28; }
+.type--poison { background: #a33ea1; }
+.type--ground { background: #e2bf65; color: #3a1d00; }
+.type--flying { background: #a98ff3; }
+.type--psychic { background: #f95587; }
+.type--bug { background: #a6b91a; }
+.type--rock { background: #b6a136; }
+.type--ghost { background: #735797; }
+.type--dragon { background: #6f35fc; }
+.type--dark { background: #705746; }
+.type--steel { background: #b7b7ce; color: #1e293b; }
+.type--fairy { background: #d685ad; }
+
+/* Rueda giratoria que indica "cargando". */
+.spinner {
+  margin: 30px auto;
+  width: 42px;
+  height: 42px;
+  border: 5px solid rgba(255, 255, 255, 0.2);
+  border-top-color: var(--red-light);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* @media aplica estilos solo en pantallas pequeñas (celulares).
+   Aquí achicamos el título y las columnas de la grilla. */
+@media (max-width: 560px) {
+  .title { font-size: 13px; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+}

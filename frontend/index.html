@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!-- lang="es" indica que el contenido de la página está en español. -->
+<html lang="es">
+<head>
+  <!-- charset define la codificación de caracteres (para acentos y ñ). -->
+  <meta charset="UTF-8" />
+  <!-- viewport hace que la página se adapte al ancho de cada pantalla (responsive). -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokédex</title>
+  <!-- preconnect: adelanta la conexión con Google Fonts para cargar más rápido. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Tipografías que usamos: "Press Start 2P" (estilo retro) e "Inter". -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Enlazamos nuestra hoja de estilos. -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Contenedor principal con forma de Pokédex. -->
+  <div class="pokedex">
+    <!-- Parte superior decorativa: el lente, las luces y el título. -->
+    <header class="pokedex__top">
+      <div class="lens">
+        <span class="lens__shine"></span>
+      </div>
+      <div class="dots">
+        <span class="dot dot--red"></span>
+        <span class="dot dot--yellow"></span>
+        <span class="dot dot--green"></span>
+      </div>
+      <h1 class="title">Pokédex</h1>
+    </header>
+
+    <!-- "Pantalla" de la Pokédex: aquí va el buscador y los resultados. -->
+    <section class="screen">
+      <!-- Formulario de búsqueda. JS escucha su evento "submit". -->
+      <form id="searchForm" class="search">
+        <!-- Campo de texto donde el usuario escribe el nombre o número. -->
+        <input
+          id="searchInput"
+          class="search__input"
+          type="text"
+          placeholder="Busca por nombre o número..."
+          autocomplete="off"
+        />
+        <!-- type="submit" envía el formulario (dispara el evento submit). -->
+        <button id="searchButton" class="search__button" type="submit">Buscar</button>
+        <!-- type="button" NO envía el formulario; solo ejecuta su propio evento. -->
+        <button id="resetButton" class="search__reset" type="button">Reiniciar</button>
+      </form>
+
+      <!-- Párrafo donde JS muestra mensajes de estado (cargando, error, etc.). -->
+      <p id="status" class="status"></p>
+
+      <!-- Grilla vacía: JS irá insertando aquí las tarjetas de cada Pokémon. -->
+      <div id="grid" class="grid"></div>
+
+      <!-- Botón para traer la siguiente página de Pokémon. -->
+      <div class="actions">
+        <button id="loadMoreButton" class="load-more" type="button">Cargar más</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Ventana modal con el detalle de un Pokémon. Empieza oculta (clase "hidden"). -->
+  <div id="modal" class="modal hidden">
+    <!-- Fondo oscuro: tiene data-close para cerrar el modal al hacer clic. -->
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__card">
+      <!-- Botón "X" para cerrar; también tiene data-close. -->
+      <button class="modal__close" type="button" data-close>&times;</button>
+      <!-- Contenedor donde JS inyecta el detalle del Pokémon seleccionado. -->
+      <div id="modalBody" class="modal__body"></div>
+    </div>
+  </div>
+
+  <!-- Cargamos nuestro JavaScript al final para que el HTML ya exista. -->
+  <script src="app.js"></script>
+</body>
+</html>
